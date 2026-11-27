@@ -13,6 +13,8 @@ export const site = {
   legalName: "Quantisys Consulting LLC",
   brand: "Quantisys",
   studioName: "PixelLeaf Studios",
+  /** Shown on the PixelLeaf page, Support page, footer and Terms. Update if brand ownership or licensing changes. */
+  studioStatement: "PixelLeaf Studios is a consumer software brand of Quantisys Consulting LLC.",
   location: "New Jersey, United States",
   region: "NJ",
   country: "US",
