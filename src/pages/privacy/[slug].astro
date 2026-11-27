@@ -1,0 +1,32 @@
+---
+/**
+ * Phase 2. App-specific privacy policies at /privacy/[slug].
+ * Built only for public products that define privacyPolicy text and
+ * have no external privacyUrl. Never reuse the website policy for an app.
+ */
+import type { GetStaticPaths } from "astro";
+import LegalLayout from "../../layouts/LegalLayout.astro";
+import { site } from "../../config/site";
+import { publicProducts, type Product } from "../../config/products";
+
+export const getStaticPaths = (() => {
+  if (!site.features.products) return [];
+  return publicProducts
+    .filter((p) => !p.privacyUrl && p.privacyPolicy && p.privacyPolicy.length > 0)
+    .map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}) satisfies GetStaticPaths;
+
+const { product } = Astro.props as { product: Product };
+---
+
+<LegalLayout
+  title={`${product.name} Privacy Policy`}
+  description={`How ${product.name} by ${site.legalName} handles your information.`}
+>
+  {product.privacyPolicy?.map((para) => <p>{para}</p>)}
+  <h2>Contact</h2>
+  <p>
+    {site.legalName}<br />
+    <a href={`mailto:${site.emails.privacy}`}>{site.emails.privacy}</a>
+  </p>
+</LegalLayout>

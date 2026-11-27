@@ -1,0 +1,71 @@
+---
+import Logo from "./Logo.astro";
+import { site } from "../config/site";
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: "Company",
+    links: [
+      { href: "/solutions", label: "Solutions" },
+      ...(site.features.products ? [{ href: "/products", label: "Products" }] : []),
+      ...(site.features.studio ? [{ href: "/studio", label: "PixelLeaf Studios" }] : []),
+      { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Use" },
+      ...(site.features.products ? [{ href: "/support", label: "Support" }] : []),
+    ],
+  },
+];
+---
+
+<footer class="bg-navy text-slate-300">
+  <div class="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+    <div>
+      <Logo variant="light" />
+      <p class="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-slate-400">
+        Technology with purpose. Innovation with impact.
+      </p>
+      <address class="mt-6 space-y-1 text-[0.9375rem] not-italic">
+        <p class="font-medium text-white">{site.legalName}</p>
+        <p>{site.location}</p>
+        <p>
+          <a href={`mailto:${site.emails.general}`} class="underline-offset-4 hover:text-white hover:underline">
+            {site.emails.general}
+          </a>
+        </p>
+      </address>
+    </div>
+
+    {
+      columns.map((col) => (
+        <div>
+          <h2 class="eyebrow text-slate-400">{col.title}</h2>
+          <ul class="mt-4 space-y-3 text-[0.9375rem]">
+            {col.links.map((l) => (
+              <li>
+                <a href={l.href} class="transition-colors hover:text-white">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 text-sm text-slate-400 md:flex-row md:justify-between">
+      <p>&copy; {year} {site.legalName}. All rights reserved.</p>
+      <p>{site.location}</p>
+    </div>
+  </div>
+</footer>

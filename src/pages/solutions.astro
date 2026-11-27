@@ -1,0 +1,176 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Icon from "../components/Icon.astro";
+import type { IconName } from "../components/Icon.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { engagementSteps } from "../config/content";
+
+interface Area {
+  id: string;
+  icon: IconName;
+  title: string;
+  summary: string;
+  body: string;
+  examples: string[];
+}
+
+const areas: Area[] = [
+  {
+    id: "ai-ml",
+    icon: "cpu",
+    title: "AI and machine learning",
+    summary: "Predictive models, generative AI and intelligent decision systems that fit into real workflows.",
+    body: "We design, build and evaluate AI systems that support specific decisions and tasks. That includes classical machine learning for prediction and scoring, generative AI for working with documents and language, and the governance needed to deploy these systems responsibly: evaluation, monitoring, human oversight and clear documentation of how they behave.",
+    examples: [
+      "Predictive and risk-scoring models",
+      "Generative AI assistants and document workflows",
+      "AI agents that automate multi-step review tasks",
+      "Model evaluation, monitoring and governance frameworks",
+      "Assessment of third-party AI vendors and tools",
+    ],
+  },
+  {
+    id: "data-analytics",
+    icon: "chart",
+    title: "Data and analytics",
+    summary: "Data strategy, advanced analytics and business intelligence that lead to clear, actionable insight.",
+    body: "Good decisions depend on trustworthy data and analysis people can understand. We help organizations define what they need to measure, build the analytical models behind it, and present results in a form that decision-makers can act on.",
+    examples: [
+      "Data and analytics strategy",
+      "Statistical modeling and forecasting",
+      "KPI design and business intelligence",
+      "Data quality and reconciliation analysis",
+      "Ad hoc analysis for high-stakes decisions",
+    ],
+  },
+  {
+    id: "financial-services",
+    icon: "shield",
+    title: "Financial services",
+    summary: "Risk analytics, underwriting, fraud detection, customer intelligence and decision optimization.",
+    body: "Financial services work demands accuracy, explainability and an understanding of the regulatory environment. We build analytical and AI-driven solutions for credit and underwriting, fraud and anomaly detection, customer analytics and revenue and finance reporting, with the transparency required to explain how decisions are made.",
+    examples: [
+      "Underwriting and credit decision models",
+      "Fraud and anomaly detection",
+      "Customer segmentation and lifetime value",
+      "Revenue and finance reporting quality assurance",
+      "Decision optimization and pricing analytics",
+    ],
+  },
+  {
+    id: "healthcare",
+    icon: "pulse",
+    title: "Healthcare",
+    summary: "Healthcare data analytics, operational intelligence and analytical decision support.",
+    body: "Healthcare data is complex, sensitive and deeply contextual. We work on analytics that support care management and operations, such as identifying at-risk populations and improving operational efficiency, while respecting the privacy, security and governance requirements that come with health data.",
+    examples: [
+      "Risk stratification and population health analytics",
+      "Readmission and utilization modeling",
+      "Operational and capacity analytics",
+      "Clinical data integration and de-identification",
+      "Governance reviews for AI in clinical settings",
+    ],
+  },
+  {
+    id: "engineering",
+    icon: "database",
+    title: "Technology engineering",
+    summary: "Scalable applications, data platforms, automation and custom software engineering.",
+    body: "Insight only creates value when it is built into dependable systems. We design and engineer the data platforms, pipelines, automation and applications that put analytics and AI into everyday use, with an emphasis on maintainability and clear ownership.",
+    examples: [
+      "Cloud data platforms and data pipelines",
+      "Data migration and replication",
+      "Workflow and reporting automation",
+      "Web and mobile application development",
+      "Technical architecture and technology strategy",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Enterprise Solutions"
+  description="AI, machine learning, advanced analytics and technology engineering for financial services, healthcare and other data-intensive organizations."
+>
+  <PageIntro
+    eyebrow="Enterprise Solutions"
+    title="Practical intelligence for complex organizations."
+    lead="We help organizations turn complex data, advanced analytics and emerging technologies into practical business solutions, with a particular depth in financial services and healthcare."
+  >
+    <nav aria-label="Solution areas" class="mt-12">
+      <ul class="flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]">
+        {
+          areas.map((a) => (
+            <li>
+              <a href={`#${a.id}`} class="text-muted underline-offset-4 hover:text-ink hover:underline">
+                {a.title}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="#approach" class="text-muted underline-offset-4 hover:text-ink hover:underline">Engagement approach</a>
+        </li>
+      </ul>
+    </nav>
+  </PageIntro>
+
+  <div class="bg-paper">
+    <div class="container-page divide-y divide-line">
+      {
+        areas.map((a) => (
+          <section id={a.id} class="grid scroll-mt-24 gap-10 py-16 md:grid-cols-[1fr_1.4fr] md:gap-16 md:py-20">
+            <div data-reveal>
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-navy text-white">
+                <Icon name={a.icon} size={22} />
+              </span>
+              <h2 class="heading mt-6 text-3xl text-ink">{a.title}</h2>
+              <p class="mt-4 text-lg text-muted">{a.summary}</p>
+            </div>
+            <div data-reveal>
+              <p class="text-lg leading-relaxed text-ink/85">{a.body}</p>
+              <h3 class="eyebrow mt-10 text-slate">Typical work</h3>
+              <ul class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {a.examples.map((e) => (
+                  <li class="flex gap-3 text-muted">
+                    <span class="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-tech" aria-hidden="true" />
+                    <span>{e}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <section id="approach" class="scroll-mt-24 bg-navy text-white">
+    <div class="container-page py-20 md:py-28">
+      <div class="max-w-2xl" data-reveal>
+        <p class="eyebrow text-tech">Engagement approach</p>
+        <h2 class="heading mt-4 text-3xl md:text-5xl">How an engagement works.</h2>
+        <p class="mt-5 text-lg text-slate-300">
+          Every engagement is shaped by the problem, but most follow the same four stages.
+        </p>
+      </div>
+      <ol class="mt-14 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-2">
+        {
+          engagementSteps.map((s, i) => (
+            <li class="bg-navy p-8 md:p-10" data-reveal>
+              <span class="font-mono text-sm text-tech">0{i + 1}</span>
+              <h3 class="heading mt-3 text-xl">{s.title}</h3>
+              <p class="mt-3 text-slate-300">{s.long}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ContactCTA
+    title="Have a problem worth solving?"
+    text="Tell us about the challenge, the decisions involved and the data you have. We'll tell you honestly whether and how we can help."
+  />
+</BaseLayout>

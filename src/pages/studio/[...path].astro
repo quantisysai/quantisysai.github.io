@@ -1,0 +1,62 @@
+---
+/**
+ * PixelLeaf Studios page — built only when site.features.studio is on.
+ * Keep off until the brand's legal status and asset transfers are confirmed.
+ * Wording deliberately describes PixelLeaf as a product brand, not a legal entity.
+ */
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site } from "../../config/site";
+import { publicProducts, statusLabel } from "../../config/products";
+
+export const getStaticPaths = (() =>
+  site.features.studio ? [{ params: { path: undefined } }] : []) satisfies GetStaticPaths;
+
+const studioProducts = publicProducts.filter((p) => p.brand === "pixelleaf");
+const focus = [
+  "Digital wellbeing",
+  "Consumer productivity",
+  "Children's interactive education",
+  "Educational games",
+  "Creative digital experiences",
+  "Interactive storytelling",
+];
+---
+
+<BaseLayout
+  title="PixelLeaf Studios"
+  description="PixelLeaf Studios is the consumer product brand of Quantisys, creating apps that make everyday life more productive, engaging and meaningful."
+>
+  <section class="bg-navy text-white">
+    <div class="container-page py-20 md:py-28">
+      <p class="eyebrow text-[#5fbf9c]">PixelLeaf Studios</p>
+      <h1 class="display mt-5 max-w-3xl text-4xl md:text-6xl">Small apps. Meaningful moments.</h1>
+      <p class="mt-6 max-w-2xl text-lg text-slate-300">
+        PixelLeaf Studios is the consumer product brand of {site.brand}, creating applications that make everyday
+        life more productive, engaging and meaningful.
+      </p>
+    </div>
+  </section>
+  <section class="bg-white">
+    <div class="container-page py-20">
+      <h2 class="eyebrow text-leaf">Focus areas</h2>
+      <ul class="mt-8 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {focus.map((f) => <li class="bg-white p-6 font-medium text-ink">{f}</li>)}
+      </ul>
+      {
+        studioProducts.length > 0 && (
+          <ul class="mt-16 divide-y divide-line border-y border-line">
+            {studioProducts.map((p) => (
+              <li class="flex items-center justify-between gap-4 py-5">
+                <a href={`/products/${p.slug}`} class="font-medium text-ink hover:underline">
+                  {p.name}
+                </a>
+                <span class="text-sm text-slate">{statusLabel[p.status]}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

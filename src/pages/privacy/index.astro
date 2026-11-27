@@ -1,0 +1,100 @@
+---
+import LegalLayout from "../../layouts/LegalLayout.astro";
+import { site } from "../../config/site";
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description={`How ${site.legalName} handles information collected through the quantisysai.com website.`}
+>
+  <p>
+    This Privacy Policy explains how {site.legalName} ("Quantisys", "we", "us") handles information in connection with
+    this website, quantisysai.com (the "Site"). It covers the Site only. Our mobile and software products have their
+    own privacy policies, which describe how each product handles data.
+  </p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li>The Site does not use cookies, analytics, advertising or tracking technologies.</li>
+    <li>The Site has no forms or user accounts and does not ask you to submit personal information.</li>
+    <li>If you email us, we use what you send only to respond to you.</li>
+    <li>We do not sell or share personal information for advertising.</li>
+  </ul>
+
+  <h2>Information we collect</h2>
+  <h3>Information you send us</h3>
+  <p>
+    If you contact us by email, we receive your email address, your name if you include it, and anything else you
+    choose to put in your message. We use this information only to read and respond to your inquiry, and to keep a
+    record of our correspondence.
+  </p>
+  <h3>Technical information processed by our hosting provider</h3>
+  <p>
+    The Site is a static website hosted on GitHub Pages, a service of GitHub, Inc. When you visit the Site, GitHub
+    may automatically process technical information such as your IP address, browser type, the pages requested and
+    the date and time of the request, in order to deliver the Site and keep it secure. We do not receive or use this
+    information to identify or profile visitors. GitHub's handling of this data is described in the
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener"
+      >GitHub General Privacy Statement</a
+    >.
+  </p>
+
+  <h2>Cookies and tracking</h2>
+  <p>
+    The Site does not set cookies and does not use analytics, advertising, social media plugins or other third-party
+    tracking scripts. Fonts and all other assets are served from the Site itself.
+  </p>
+
+  <h2>How we use information</h2>
+  <p>We use information you send us by email to:</p>
+  <ul>
+    <li>respond to your questions and requests;</li>
+    <li>discuss a potential engagement or provide support for our products; and</li>
+    <li>comply with legal obligations and protect our rights where necessary.</li>
+  </ul>
+  <p>We do not use your information for automated decision-making or profiling.</p>
+
+  <h2>Sharing</h2>
+  <p>
+    We do not sell personal information. We share information only with service providers that help us operate, such
+    as our email and hosting providers, which process it on our behalf, or where required by law.
+  </p>
+
+  <h2>Retention</h2>
+  <p>
+    We keep email correspondence for as long as needed to respond to you and maintain a reasonable business record,
+    and then delete it. You can ask us to delete your correspondence at any time.
+  </p>
+
+  <h2>Your choices and rights</h2>
+  <p>
+    You can ask us what personal information we hold about you, and ask us to correct or delete it, by emailing
+    <a href={`mailto:${site.emails.privacy}`}>{site.emails.privacy}</a>. Depending on where you live, you may have
+    additional rights under applicable privacy laws, and we will honor requests as required by those laws.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    The Site is intended for a general business audience and is not directed to children under 13. We do not
+    knowingly collect personal information from children through the Site.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    The Site is served over HTTPS. We use reputable providers for hosting and email and take reasonable measures to
+    protect the information we hold. No method of transmission or storage is completely secure.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    We may update this policy from time to time. The "Last updated" date at the top of this page shows when it was
+    last revised.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    {site.legalName}<br />
+    {site.location}<br />
+    <a href={`mailto:${site.emails.privacy}`}>{site.emails.privacy}</a>
+  </p>
+</LegalLayout>

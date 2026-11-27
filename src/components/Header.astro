@@ -1,0 +1,98 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { site } from "../config/site";
+
+const nav = [
+  { href: "/solutions", label: "Solutions" },
+  ...(site.features.products ? [{ href: "/products", label: "Products" }] : []),
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => current === href || current.startsWith(href + "/");
+---
+
+<header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="/" class="-m-1 p-1" aria-label={`${site.brand} home`}>
+      <Logo />
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-9 text-[0.9375rem]">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class:list={[
+                  "transition-colors hover:text-ink",
+                  isActive(item.href) ? "text-ink font-medium" : "text-muted",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink md:hidden"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+      data-menu-toggle
+    >
+      <span class="sr-only" data-menu-label>Open menu</span>
+      <span data-icon-open><Icon name="menu" /></span>
+      <span data-icon-close hidden><Icon name="close" /></span>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Mobile" class="border-t border-line md:hidden" hidden>
+    <ul class="container-page flex flex-col py-3">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class="block py-3 text-lg text-ink"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const panel = document.getElementById("mobile-nav");
+  if (toggle && panel) {
+    const label = toggle.querySelector("[data-menu-label]");
+    const openIcon = toggle.querySelector<HTMLElement>("[data-icon-open]");
+    const closeIcon = toggle.querySelector<HTMLElement>("[data-icon-close]");
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+      if (label) label.textContent = open ? "Close menu" : "Open menu";
+      if (openIcon) openIcon.hidden = open;
+      if (closeIcon) closeIcon.hidden = !open;
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

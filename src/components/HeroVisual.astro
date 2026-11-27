@@ -1,0 +1,79 @@
+---
+/**
+ * Abstract "connected intelligence" visual: a layered network of nodes
+ * moving from scattered data (left) to structured output (right).
+ * Deterministic and pure SVG — no images, no client JS.
+ */
+const layers = [
+  [60, 140, 220, 300, 380],
+  [100, 180, 260, 340],
+  [70, 150, 230, 310, 390],
+  [130, 220, 310],
+  [175, 265],
+];
+const xs = [40, 150, 260, 370, 470];
+
+type Node = { x: number; y: number; l: number };
+const nodes: Node[] = layers.flatMap((ys, l) => ys.map((y) => ({ x: xs[l]!, y, l })));
+
+// Connect each node to a subset of nodes in the next layer (deterministic pattern).
+const edges: { a: Node; b: Node; hi: boolean }[] = [];
+for (let l = 0; l < layers.length - 1; l++) {
+  const from = nodes.filter((n) => n.l === l);
+  const to = nodes.filter((n) => n.l === l + 1);
+  from.forEach((a, i) => {
+    to.forEach((b, j) => {
+      if ((i + j) % 2 === 0 || Math.abs(a.y - b.y) < 60) {
+        edges.push({ a, b, hi: (i * 3 + j + l) % 5 === 0 });
+      }
+    });
+  });
+}
+---
+
+<svg
+  viewBox="0 0 520 450"
+  class="h-auto w-full"
+  role="img"
+  aria-label="Abstract illustration of data points connected through layers of a network, converging into a structured output"
+>
+  <defs>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="rgba(148,163,184,0.10)" stroke-width="1"></path>
+    </pattern>
+  </defs>
+  <rect width="520" height="450" fill="url(#grid)"></rect>
+
+  {
+    edges.map(({ a, b, hi }) => (
+      <line
+        x1={a.x}
+        y1={a.y}
+        x2={b.x}
+        y2={b.y}
+        stroke={hi ? "#3B82F6" : "rgba(203,213,225,0.22)"}
+        stroke-width={hi ? 1.5 : 1}
+      />
+    ))
+  }
+
+  {
+    nodes.map((n) =>
+      n.l === layers.length - 1 ? (
+        <g>
+          <circle cx={n.x} cy={n.y} r="14" fill="none" stroke="rgba(59,130,246,0.35)" />
+          <circle cx={n.x} cy={n.y} r="7" fill="#3B82F6" />
+        </g>
+      ) : (
+        <circle
+          cx={n.x}
+          cy={n.y}
+          r={n.l === 0 ? 3.5 : 5}
+          fill={n.l === 0 ? "rgba(203,213,225,0.7)" : "#172333"}
+          stroke={n.l === 0 ? "none" : "rgba(203,213,225,0.6)"}
+          stroke-width="1.5"
+        />
+      ),
+    )
+  }
+</svg>
