@@ -1,21 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Icon from "../components/Icon.astro";
+import Wave from "../components/Wave.astro";
 ---
 
 <BaseLayout title="Page not found" description="The page you were looking for could not be found." noindex>
-  <section class="bg-white">
-    <div class="container-page py-28 md:py-36">
-      <p class="font-mono text-sm text-tech-strong">404</p>
-      <h1 class="display mt-4 max-w-2xl text-4xl text-ink md:text-6xl">This page doesn't exist.</h1>
-      <p class="mt-6 max-w-xl text-lg text-muted">
-        The link may be out of date, or the address may have been mistyped. Here are a few places to start instead.
-      </p>
-      <ul class="mt-10 flex flex-wrap gap-4">
-        <li><a href="/" class="btn-primary">Home <Icon name="arrow-right" size={18} /></a></li>
-        <li><a href="/solutions" class="btn-secondary">Solutions</a></li>
-        <li><a href="/contact" class="btn-secondary">Contact</a></li>
+  <section class="bg-night text-white">
+    <div class="wrap pt-24">
+      <p class="eyebrow text-onnight-dim">404</p>
+      <h1 class="display mt-5 max-w-2xl text-5xl md:text-7xl">This page doesn't exist.</h1>
+      <p class="mt-6 max-w-xl text-lg text-onnight">The link may be out of date, or the address mistyped. Try one of these instead.</p>
+      <ul class="mt-10 flex flex-wrap gap-3.5">
+        <li><a href="/" class="btn-mint">Home</a></li>
+        <li><a href="/pixelleaf" class="btn-ghost">PixelLeaf Studios</a></li>
+        <li><a href="/enterprise" class="btn-ghost">Enterprise</a></li>
+        <li><a href="/consulting" class="btn-ghost">Consulting</a></li>
       </ul>
     </div>
+    <Wave class="mt-16" />
   </section>
 </BaseLayout>

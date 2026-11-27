@@ -11,15 +11,15 @@ const { title, description, updated = site.legalEffectiveDate } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="border-b border-line bg-white">
-    <div class="container-page py-16 md:py-20">
-      <p class="eyebrow text-tech-strong">Legal</p>
-      <h1 class="display mt-4 text-4xl text-ink md:text-5xl">{title}</h1>
-      <p class="mt-4 text-muted">Last updated: {updated}</p>
+  <section class="bg-night text-white">
+    <div class="wrap py-16 md:py-20">
+      <p class="eyebrow text-onnight-dim">Legal</p>
+      <h1 class="display mt-4 text-4xl md:text-6xl">{title}</h1>
+      <p class="mt-4 text-onnight">Last updated: {updated}</p>
     </div>
   </section>
   <section class="bg-white">
-    <div class="container-page py-14 md:py-16">
+    <div class="wrap py-14 md:py-16">
       <article class="prose-legal max-w-3xl">
         <slot />
       </article>

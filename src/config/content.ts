@@ -1,83 +1,112 @@
-/** Shared marketing copy used across pages. */
-import type { IconName } from "../components/Icon.astro";
+/** Shared copy used across pages. Business facts live in site.ts. */
 
-export interface Capability {
-  icon: IconName;
-  title: string;
-  text: string;
-}
+export const nav = [
+  { href: "/pixelleaf", label: "PixelLeaf Studios" },
+  { href: "/enterprise", label: "Enterprise" },
+  { href: "/consulting", label: "Consulting" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
 
-export const capabilities: Capability[] = [
+export const studioAreas = [
   {
-    icon: "cpu",
-    title: "Artificial Intelligence",
-    text: "Machine learning and generative AI applied to real workflows, with the evaluation, monitoring and governance needed to run them responsibly.",
+    title: "Digital wellbeing",
+    text: "Apps that help people become more intentional about screen time and break habitual scrolling.",
   },
   {
-    icon: "chart",
-    title: "Advanced Analytics",
-    text: "Statistical modeling, forecasting and decision analysis that turn complex data into clear, defensible answers.",
+    title: "Learning through play",
+    text: "Hands-on experiences that help children explore science, engineering and problem-solving.",
   },
   {
-    icon: "shield",
-    title: "Financial Services & Risk",
-    text: "Risk, underwriting, fraud and customer analytics built for regulated environments where accuracy and explainability matter.",
+    title: "Everyday productivity",
+    text: "Simple, well-crafted tools for everyday tasks and shared moments.",
   },
   {
-    icon: "pulse",
-    title: "Healthcare Analytics",
-    text: "Risk stratification, population health and operational analytics designed around clinical context and data privacy.",
+    title: "Interactive stories & games",
+    text: "Creative digital experiences that are fun and worth the time spent.",
+  },
+];
+
+export const studioPrinciples = [
+  {
+    title: "Respect attention",
+    text: "No dark patterns, endless feeds or manipulative notifications. Apps should leave people better off than they found them.",
   },
   {
-    icon: "workflow",
-    title: "Intelligent Automation",
-    text: "Automating repetitive, rules-heavy work such as reconciliations, reviews and reporting so teams can focus on judgment.",
+    title: "Collect less",
+    text: "We only collect data an app genuinely needs to work, and each app has its own clear privacy policy.",
   },
   {
-    icon: "code",
-    title: "Software Product Engineering",
-    text: "Design and development of web and mobile software, from first prototype to a dependable, maintainable product.",
+    title: "Design for families",
+    text: "Experiences for children are built with parents in mind: age-appropriate and transparent.",
+  },
+];
+
+export const enterpriseProducts = [
+  {
+    name: "Agentic Underwriting",
+    summary:
+      "Specialist AI agents gather their own evidence on each application and return a recommendation for manual review.",
+    points: [
+      "Built first for merchant underwriting, extensible to other review workflows",
+      "Every recommendation comes with the evidence behind it",
+      "Deploys inside the institution's own environment and connects to existing underwriting tools by API",
+    ],
+  },
+  {
+    name: "Agentic Portfolio Risk Monitoring",
+    summary: "AI agents that continuously watch portfolios for emerging credit and fraud risk and flag accounts for review.",
+    points: [
+      "Continuous monitoring instead of periodic manual sweeps",
+      "Clear reasons attached to every flag",
+      "Analysts stay in control of every action",
+    ],
+  },
+  {
+    name: "Decision Engine",
+    summary: "Deploy scoring models and credit and fraud policies as auditable, production decisions.",
+    points: [
+      "Scoring API and rules engine in one place",
+      "Champion-challenger strategies to test changes safely",
+      "Less manual rules coding and fewer IT hand-offs",
+    ],
+  },
+];
+
+export const consultingServices = [
+  {
+    title: "Get through AI governance",
+    text: "Prepare AI use cases and vendors for governance review: risk assessments, data-use and safety questions, documentation and approvals.",
+  },
+  {
+    title: "Deploy AI safely",
+    text: "Roll out enterprise AI assistants and agents on secure infrastructure, with the controls, monitoring and training to match.",
+  },
+  {
+    title: "Build AI that does real work",
+    text: "Predictive models, generative AI and agents that take over manual, multi-step review work, with a person approving every decision.",
+  },
+  {
+    title: "Advise startups",
+    text: "Product, technology and AI strategy for founders, and apps built from first prototype to launch.",
   },
 ];
 
 export const engagementSteps = [
   {
     title: "Understand the challenge",
-    short: "Start from the business problem, the decisions involved and the constraints that matter.",
-    long: "Every engagement begins with the business problem rather than the technology. We work to understand the decisions involved, the people who make them, the data available and the regulatory or operational constraints that shape what a good answer looks like.",
+    text: "Start from the business problem: the decisions involved, the people who make them, the data available and the regulatory constraints.",
   },
   {
     title: "Choose the right approach",
-    short: "Select the analytical method and technology that fit — which is not always the newest one.",
-    long: "We match the method to the problem. Sometimes that is a machine learning model or a generative AI workflow; often it is sound data engineering, a well-designed rule set or a clear analysis. The goal is the simplest approach that reliably works.",
+    text: "Match the method to the problem. Sometimes that's a model or an agent; often it's sound data engineering or a clear rule set.",
   },
   {
     title: "Design and validate",
-    short: "Prototype quickly, test against real data and confirm the solution works before scaling it.",
-    long: "We build early, test against real data and review results with the people who will use them. Validation covers accuracy, robustness, fairness where relevant, and whether the output actually changes a decision for the better.",
+    text: "Build early, test on real data and review results with the people who will use them, covering accuracy, robustness and fairness.",
   },
   {
     title: "Implement and measure",
-    short: "Put it into production with monitoring, documentation and clear measures of success.",
-    long: "Solutions are delivered with the monitoring, documentation and handover needed to run them in production. We agree on how success will be measured up front, and track it after launch.",
-  },
-];
-
-export const principles = [
-  {
-    title: "Technology should solve meaningful problems.",
-    text: "We start with the problem worth solving, not the tool we want to use.",
-  },
-  {
-    title: "Intelligence should translate into practical outcomes.",
-    text: "A model or an insight only matters when it improves a real decision or experience.",
-  },
-  {
-    title: "Software should be intuitive and thoughtfully designed.",
-    text: "Good engineering is invisible to the people using it. Good design respects their time.",
-  },
-  {
-    title: "Innovation should be responsible and sustainable.",
-    text: "We build with privacy, transparency and long-term maintainability in mind from the start.",
+    text: "Deliver with monitoring, documentation and handover. Agree on success measures up front and track them after launch.",
   },
 ];

@@ -12,8 +12,8 @@ import { publicProducts, type Product } from "../../config/products";
 
 export const getStaticPaths = (() => {
   if (!site.features.products) return [];
+  // The /support index lives in src/pages/support.astro; this file only builds per-app pages.
   return [
-    { params: { path: undefined }, props: { product: undefined } },
     ...publicProducts
       .filter((p) => !p.supportUrl)
       .map((p) => ({ params: { path: p.slug }, props: { product: p } })),

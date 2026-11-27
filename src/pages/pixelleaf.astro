@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { site } from "../config/site";
+import { studioAreas, studioPrinciples } from "../config/content";
+import { publicProducts, statusLabel } from "../config/products";
+---
+
+<BaseLayout
+  title="PixelLeaf Studios"
+  description="PixelLeaf Studios is the consumer app studio of Quantisys: thoughtfully crafted apps, games and experiences for everyday life."
+>
+  <PageIntro
+    eyebrow="PixelLeaf Studios"
+    tone="leaf"
+    title="Small ideas. Meaningful experiences."
+    lead="PixelLeaf Studios is our consumer app studio. We design and build apps, games and interactive experiences that support healthier habits, playful learning and creativity."
+  />
+
+  <section class="wrap py-20">
+    <div class="flex flex-wrap gap-12">
+      <div class="min-w-0 flex-[1_1_340px]">
+        <p class="eyebrow text-leaf-mid">What we make</p>
+        <h2 class="heading mt-3 text-4xl">Apps for everyday life.</h2>
+        <p class="mt-4 text-muted">
+          We focus on a few areas where thoughtful software can genuinely make a difference to individuals and families.
+        </p>
+      </div>
+      <ul class="grid min-w-0 flex-[1_1_520px] gap-4 sm:grid-cols-2">
+        {
+          studioAreas.map((a) => (
+            <li class="rounded-[6px] border border-leaf-line bg-white p-6">
+              <p class="font-bold text-leaf">{a.title}</p>
+              <p class="mt-1.5 text-[0.95rem] text-muted">{a.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    publicProducts.length > 0 && (
+      <section class="wrap pb-20">
+        <ul class="divide-y divide-line border-y border-line">
+          {publicProducts.map((p) => (
+            <li class="flex items-center justify-between gap-4 py-5">
+              <a href={`/products/${p.slug}`} class="font-semibold text-ink hover:underline">{p.name}</a>
+              <span class="text-sm text-subtle">{statusLabel[p.status]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="bg-leaf-bg">
+    <div class="wrap py-20">
+      <p class="eyebrow text-leaf-mid">How we build</p>
+      <h2 class="heading mt-3 max-w-2xl text-4xl text-leaf">Software that respects the people using it.</h2>
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          studioPrinciples.map((p) => (
+            <li class="rounded-[6px] bg-white p-7">
+              <p class="font-bold text-leaf">{p.title}</p>
+              <p class="mt-2 text-[0.95rem] text-muted">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap py-16">
+    <div class="flex flex-wrap items-start justify-between gap-8">
+      <div class="max-w-xl">
+        <h2 class="heading text-2xl">Need help with one of our apps?</h2>
+        <p class="mt-2 text-muted">Each app has its own support and privacy information. You can always email us directly.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/support" class="btn-ink">App support</a>
+        <a href={`mailto:${site.emails.support}`} class="btn-outline">{site.emails.support}</a>
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

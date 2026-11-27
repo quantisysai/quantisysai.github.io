@@ -1,6 +1,6 @@
 # quantisysai.com
 
-Corporate website for **Quantisys Consulting LLC**. Static site built with Astro, TypeScript and Tailwind CSS, hosted free on GitHub Pages.
+Corporate website for **Quantisys Consulting LLC**: PixelLeaf Studios (consumer apps), enterprise products (with DiscreteKernel Systems) and technology-enabled consulting. Static site built with Astro, TypeScript and Tailwind CSS, hosted free on GitHub Pages.
 
 ## Run locally
 
@@ -44,7 +44,7 @@ Replace the existing `A @ → WebsiteBuilder Site` record and change the existin
 ```
 src/config/site.ts       Company facts, emails, legal date, feature flags
 src/config/products.ts   Product catalog (all hidden by default)
-src/config/content.ts    Capabilities, engagement steps, principles
+src/config/content.ts    Nav, PixelLeaf areas, enterprise products, consulting services, engagement steps
 src/pages/               One file per route
 src/components/          Header, Footer, Logo, Icon, HeroVisual, etc.
 src/layouts/             BaseLayout (SEO, JSON-LD, CSP), LegalLayout
@@ -67,7 +67,7 @@ scripts/generate-assets.mjs  Regenerates logo.png, apple-touch-icon.png, og.png
 
 **Add a new product:** append an object to `products` in `products.ts`. No new page files are needed.
 
-**PixelLeaf Studios:** set `features.studio: true` to publish `/studio` and use PixelLeaf branding on the homepage. Keep off until the brand's legal status is confirmed.
+**Pages:** `/` home, `/pixelleaf`, `/enterprise`, `/consulting` (old `/solutions` redirects here), `/about`, `/contact`, `/support`, `/privacy`, `/terms`, 404.
 
 With a flag off, its pages are not generated at all (no empty pages, nothing in the sitemap).
 

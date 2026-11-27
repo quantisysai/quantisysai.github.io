@@ -1,0 +1,30 @@
+---
+/** Signature wave: blue lines (intelligence) flowing into green (imagination). */
+interface Props {
+  height?: number;
+  class?: string;
+}
+const { height = 180, class: className = "" } = Astro.props;
+const lines = Array.from({ length: 12 }, (_, i) => {
+  const y0 = 30 + i * 8;
+  const c1 = -35 + i * 15;
+  const c2 = 205 - i * 11;
+  const y1 = 20 + i * 10;
+  return {
+    d: `M0 ${y0} C300 ${c1}, 650 ${c2}, 1000 ${y1}`,
+    stroke: i < 6 ? "#669CDA" : "#79C6A5",
+    opacity: (0.3 + i * 0.055).toFixed(2),
+  };
+});
+---
+
+<svg
+  viewBox="0 0 1000 170"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  fill="none"
+  class:list={["block w-full", className]}
+  style={`height:${height}px`}
+>
+  {lines.map((l) => <path d={l.d} stroke={l.stroke} stroke-width="1.3" opacity={l.opacity} vector-effect="non-scaling-stroke" />)}
+</svg>

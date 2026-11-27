@@ -8,6 +8,6 @@ export default defineConfig({
   output: "static",
   trailingSlash: "ignore",
   build: { format: "directory" },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes("/solutions") })],
   vite: { plugins: [tailwindcss()] },
 });

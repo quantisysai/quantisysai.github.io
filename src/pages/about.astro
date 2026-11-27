@@ -3,105 +3,89 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import { site } from "../config/site";
-import { principles } from "../config/content";
 
-const focus = [
+const businesses = [
   {
-    title: "Enterprise intelligence",
-    text: "AI, machine learning and analytics that help organizations make better decisions.",
+    href: "/pixelleaf",
+    eyebrow: "PixelLeaf Studios",
+    color: "text-leaf-mid",
+    bg: "bg-leaf-bg",
+    text: "Consumer apps, games and interactive experiences for everyday life.",
   },
   {
-    title: "Financial services",
-    text: "Risk, underwriting, fraud and customer analytics for regulated environments.",
+    href: "/enterprise",
+    eyebrow: "Enterprise products",
+    color: "text-onnight-dim",
+    bg: "bg-ink text-white",
+    text: `Agentic underwriting, portfolio risk monitoring and decisioning for financial services, with ${site.partnerName}.`,
   },
   {
-    title: "Healthcare",
-    text: "Population health, risk stratification and operational analytics built around privacy.",
+    href: "/consulting",
+    eyebrow: "Consulting",
+    color: "text-sea-mid",
+    bg: "bg-sea-bg",
+    text: "AI governance and delivery for healthcare and financial services, and advisory for startups.",
   },
-  {
-    title: "Consumer productivity",
-    text: "Software that helps people use technology more intentionally.",
-  },
-  {
-    title: "Interactive education",
-    text: "Hands-on, playful learning experiences for children and families.",
-  },
+];
+
+const principles = [
+  { title: "Solve meaningful problems.", text: "Start with the problem worth solving, not the tool we want to use." },
+  { title: "Turn intelligence into outcomes.", text: "A model only matters when it improves a real decision or experience." },
+  { title: "Design for people.", text: "Good engineering is invisible to the people using it. Good design respects their time." },
+  { title: "Build responsibly.", text: "Privacy, governance and long-term maintainability from the start, not as an afterthought." },
 ];
 ---
 
 <BaseLayout
   title="About"
-  description={`${site.legalName} is a New Jersey-based technology company focused on artificial intelligence, advanced analytics and software innovation.`}
+  description={`${site.legalName} is a New Jersey-based technology company: consumer apps under PixelLeaf Studios, enterprise products for financial services, and AI consulting.`}
 >
-  <PageIntro eyebrow="About us" title="Analytical depth. Engineering discipline. Human-centered design." />
+  <PageIntro eyebrow="About Quantisys" title="Built on expertise. Driven by curiosity." />
 
-  <section class="bg-white">
-    <div class="container-page grid gap-12 py-20 md:grid-cols-[1fr_1.4fr] md:gap-16 md:py-24">
-      <div data-reveal>
-        <h2 class="eyebrow text-slate">Who we are</h2>
+  <section class="wrap py-20">
+    <div class="flex flex-wrap gap-12">
+      <div class="min-w-0 flex-[1_1_340px]">
+        <p class="eyebrow text-subtle">Who we are</p>
       </div>
-      <div class="space-y-6 text-lg leading-relaxed text-ink/85" data-reveal>
-        <p class="text-2xl leading-snug text-ink md:text-[1.75rem]">
-          <strong class="font-semibold">{site.legalName}</strong> is a New Jersey-based technology company focused on
-          artificial intelligence, advanced analytics and software innovation.
+      <div class="min-w-0 flex-[1_1_560px] space-y-5 text-lg text-[#3A4B5E]">
+        <p class="text-2xl leading-snug text-ink">
+          <strong>{site.legalName}</strong> is a New Jersey-based technology company. We design and build consumer apps
+          under the PixelLeaf Studios name, deliver enterprise products for financial services, and offer
+          technology-enabled consulting to healthcare and financial services teams.
         </p>
         <p>
-          Our work brings together analytical expertise, engineering and human-centered design to address complex
-          challenges across industries and to develop meaningful digital products.
-        </p>
-        <p>
-          We operate in two complementary areas. Through our enterprise work, we help organizations apply AI and
-          analytics to real decisions in data-intensive, regulated fields such as financial services and healthcare.
-          Through our product work, we design and build our own software for consumers, with a focus on digital
-          wellbeing and learning.
+          Our work brings together hands-on experience putting AI and analytics into production in regulated industries
+          with a love of building products people enjoy using. We also advise startups and build apps for them.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-line bg-white">
-    <div class="container-page grid gap-12 py-20 md:grid-cols-[1fr_1.4fr] md:gap-16 md:py-24">
-      <div data-reveal>
-        <h2 class="eyebrow text-slate">Our mission</h2>
-      </div>
-      <p class="heading text-2xl text-ink md:text-3xl" data-reveal>
-        To turn data, intelligence and engineering into technology that is useful, trustworthy and thoughtfully
-        designed, for the organizations we work with and the people who use what we build.
-      </p>
-    </div>
-  </section>
-
-  <section class="bg-paper">
-    <div class="container-page py-20 md:py-24">
-      <div class="max-w-2xl" data-reveal>
-        <p class="eyebrow text-tech-strong">Areas of focus</p>
-        <h2 class="heading mt-4 text-3xl text-ink md:text-4xl">Where we concentrate our work.</h2>
-      </div>
-      <ul class="mt-12 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-        {
-          focus.map((f) => (
-            <li class="bg-white p-7" data-reveal>
-              <h3 class="heading text-lg text-ink">{f.title}</h3>
-              <p class="mt-2 text-[0.95rem] text-muted">{f.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <section class="wrap pb-20">
+    <ul class="grid gap-5 lg:grid-cols-3">
+      {
+        businesses.map((b) => (
+          <li>
+            <a href={b.href} class={`block h-full rounded-[6px] p-7 hover:opacity-90 ${b.bg}`}>
+              <p class={`eyebrow ${b.color}`}>{b.eyebrow}</p>
+              <p class="mt-3">{b.text}</p>
+              <span class="mt-4 inline-block font-semibold">Learn more →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="bg-white">
-    <div class="container-page py-20 md:py-24">
-      <div class="max-w-2xl" data-reveal>
-        <p class="eyebrow text-tech-strong">Our approach</p>
-        <h2 class="heading mt-4 text-3xl text-ink md:text-4xl">What guides the way we work.</h2>
-      </div>
-      <ul class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+    <div class="wrap py-20">
+      <p class="eyebrow text-subtle">What guides us</p>
+      <ul class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
         {
           principles.map((p) => (
-            <li class="border-l-2 border-tech pl-6" data-reveal>
-              <h3 class="heading text-xl text-ink">{p.title}</h3>
-              <p class="mt-2 text-muted">{p.text}</p>
+            <li class="border-l-2 border-mint pl-6">
+              <p class="text-xl font-bold">{p.title}</p>
+              <p class="mt-1.5 text-muted">{p.text}</p>
             </li>
           ))
         }
@@ -111,40 +95,27 @@ const focus = [
 
   {
     site.features.leadership && site.leadership.length > 0 && (
-      <section class="border-t border-line bg-paper">
-        <div class="container-page py-20 md:py-24">
-          <p class="eyebrow text-tech-strong">Leadership</p>
-          <ul class="mt-10 grid gap-10 md:grid-cols-2">
-            {site.leadership.map((l) => (
-              <li>
-                <h3 class="heading text-xl text-ink">{l.name}</h3>
-                <p class="text-slate">{l.title}</p>
-                <p class="mt-3 text-muted">{l.bio}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section class="wrap py-20">
+        <p class="eyebrow text-subtle">Leadership</p>
+        <ul class="mt-8 grid gap-10 md:grid-cols-2">
+          {site.leadership.map((l) => (
+            <li>
+              <p class="text-xl font-bold">{l.name}</p>
+              <p class="text-subtle">{l.title}</p>
+              <p class="mt-3 text-muted">{l.bio}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     )
   }
 
-  <section class="border-t border-line bg-white">
-    <div class="container-page py-12">
-      <dl class="grid gap-6 text-[0.9375rem] sm:grid-cols-3">
-        <div>
-          <dt class="eyebrow text-slate">Legal name</dt>
-          <dd class="mt-2 text-ink">{site.legalName}</dd>
-        </div>
-        <div>
-          <dt class="eyebrow text-slate">Location</dt>
-          <dd class="mt-2 text-ink">{site.location}</dd>
-        </div>
-        <div>
-          <dt class="eyebrow text-slate">Contact</dt>
-          <dd class="mt-2"><a href={`mailto:${site.emails.general}`} class="link">{site.emails.general}</a></dd>
-        </div>
-      </dl>
-    </div>
+  <section class="wrap py-12">
+    <dl class="grid gap-6 border-t border-line pt-10 text-[0.95rem] sm:grid-cols-3">
+      <div><dt class="eyebrow text-subtle">Legal name</dt><dd class="mt-2 font-semibold">{site.legalName}</dd></div>
+      <div><dt class="eyebrow text-subtle">Location</dt><dd class="mt-2">{site.location}</dd></div>
+      <div><dt class="eyebrow text-subtle">Contact</dt><dd class="mt-2"><a href={`mailto:${site.emails.general}`} class="link">{site.emails.general}</a></dd></div>
+    </dl>
   </section>
 
   <ContactCTA />

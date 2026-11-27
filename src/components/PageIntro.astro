@@ -1,17 +1,21 @@
 ---
+import Wave from "./Wave.astro";
 interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
+  tone?: "default" | "leaf" | "sea";
 }
-const { eyebrow, title, lead } = Astro.props;
+const { eyebrow, title, lead, tone = "default" } = Astro.props;
+const eyebrowColor = tone === "leaf" ? "text-mint" : tone === "sea" ? "text-sky" : "text-onnight-dim";
 ---
 
-<section class="border-b border-line bg-white">
-  <div class="container-page py-20 md:py-28">
-    <p class="eyebrow text-tech-strong">{eyebrow}</p>
-    <h1 class="display mt-5 max-w-4xl text-4xl text-ink md:text-6xl">{title}</h1>
-    {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{lead}</p>}
+<section class="bg-night text-white">
+  <div class="wrap pt-16 md:pt-20">
+    <p class:list={["eyebrow", eyebrowColor]}>{eyebrow}</p>
+    <h1 class="display mt-5 max-w-4xl text-[2.6rem] md:text-[4rem]">{title}</h1>
+    {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-onnight md:text-xl">{lead}</p>}
     <slot />
   </div>
+  <Wave height={110} class="mt-10" />
 </section>

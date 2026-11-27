@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { consultingServices, engagementSteps } from "../config/content";
+
+const areas = [
+  {
+    id: "ai-governance",
+    eyebrow: "Across industries",
+    title: "AI governance and deployment",
+    body: "Most AI initiatives stall between a promising pilot and an approved, production system. We help teams get through that gap: preparing use cases and vendors for governance review, answering the data-use and safety questions reviewers ask, and rolling AI out with the right controls.",
+    work: [
+      "Governance review preparation for AI use cases",
+      "Third-party AI vendor assessments: data use, safety, accuracy and fit",
+      "Model evaluation and monitoring frameworks",
+      "Enterprise AI assistants rolled out on private cloud",
+      "Agents that automate multi-step review work, with human approval",
+    ],
+  },
+  {
+    id: "healthcare",
+    eyebrow: "Industry",
+    title: "Healthcare",
+    body: "Healthcare data is complex, sensitive and deeply contextual. We work on analytics and AI that support care management and operations, and on the clinical AI governance needed to use them safely.",
+    work: [
+      "Risk stratification and population health analytics",
+      "Readmission and utilization modeling",
+      "Governance reviews for AI in clinical settings",
+      "EHR data replication into cloud data warehouses",
+      "Clinical data integration and de-identification",
+    ],
+  },
+  {
+    id: "financial-services",
+    eyebrow: "Industry",
+    title: "Financial services",
+    body: "Financial services work demands accuracy, explainability and a clear view of model risk. We build and review underwriting, fraud and reporting solutions, and deliver agentic underwriting and decisioning through our enterprise products.",
+    work: [
+      "Underwriting and credit decision models",
+      "Agentic underwriting and decision engines",
+      "Fraud and anomaly detection",
+      "Model risk and AI governance",
+      "Revenue and finance reporting quality assurance",
+    ],
+  },
+  {
+    id: "startups",
+    eyebrow: "Founders",
+    title: "Startup advisory",
+    body: "We work with early-stage teams on the product, technology and AI decisions that are expensive to get wrong, drawing on experience as founders, investors and advisors. When it helps, we build the app too.",
+    work: [
+      "Product and technology strategy",
+      "Where AI fits, and where it doesn't",
+      "Architecture and build-versus-buy decisions",
+      "Apps built from first prototype to launch",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Consulting"
+  description="Technology-enabled consulting in AI governance and delivery for healthcare and financial services, plus advisory for startups."
+>
+  <PageIntro
+    eyebrow="Technology-enabled consulting"
+    tone="sea"
+    title="From AI policy to AI in production."
+    lead="We work alongside healthcare and financial services teams, bringing working tools and hands-on delivery, not just slides."
+  >
+    <nav aria-label="On this page" class="mt-8">
+      <ul class="flex flex-wrap gap-x-7 gap-y-2 text-[0.9375rem]">
+        {areas.map((a) => <li><a href={`#${a.id}`} class="text-[#C9D4E2] underline-offset-4 hover:text-white hover:underline">{a.title}</a></li>)}
+        <li><a href="#approach" class="text-[#C9D4E2] underline-offset-4 hover:text-white hover:underline">How we work</a></li>
+      </ul>
+    </nav>
+  </PageIntro>
+
+  <section class="wrap py-20">
+    <p class="eyebrow text-sea-mid">How we help</p>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        consultingServices.map((c) => (
+          <li class="rounded-[6px] bg-sea-bg p-7">
+            <p class="text-lg font-bold text-sea">{c.title}</p>
+            <p class="mt-1.5 text-[#2A4A70]">{c.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="wrap divide-y divide-line border-t border-line">
+    {
+      areas.map((a) => (
+        <section id={a.id} class="grid scroll-mt-6 gap-10 py-16 md:grid-cols-[1fr_1.35fr] md:gap-16">
+          <div>
+            <p class="eyebrow text-sea-mid">{a.eyebrow}</p>
+            <h2 class="heading mt-3 text-3xl md:text-4xl">{a.title}</h2>
+          </div>
+          <div>
+            <p class="text-lg text-ink/85">{a.body}</p>
+            <h3 class="eyebrow mt-8 text-subtle">Typical work</h3>
+            <ul class="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {a.work.map((w) => (
+                <li class="flex gap-3 text-muted">
+                  <span class="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-sky" aria-hidden="true" />
+                  <span>{w}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section id="approach" class="scroll-mt-6 bg-night text-white">
+    <div class="wrap py-20">
+      <p class="eyebrow text-onnight-dim">How we work</p>
+      <h2 class="heading mt-3 text-4xl">A practical path from question to outcome.</h2>
+      <ol class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {
+          engagementSteps.map((s, i) => (
+            <li class="border-t border-rule-night pt-5">
+              <span class="font-mono text-sm text-sky">0{i + 1}</span>
+              <h3 class="mt-2 text-lg font-bold">{s.title}</h3>
+              <p class="mt-2 text-[0.95rem] text-onnight">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ContactCTA title="Have an AI initiative stuck in review?" />
+</BaseLayout>

@@ -4,10 +4,13 @@ import sharp from "sharp";
 import { readFileSync } from "node:fs";
 
 const mark = (s) => `
-  <circle cx="${14 * s}" cy="${14 * s}" r="${9 * s}" fill="none" stroke="#F8FAFC" stroke-width="${3 * s}"/>
-  <path d="M${20.5 * s} ${20.5 * s}L${26 * s} ${26 * s}" stroke="#3B82F6" stroke-width="${3 * s}" stroke-linecap="round"/>
-  <circle cx="${26.5 * s}" cy="${26.5 * s}" r="${3 * s}" fill="#3B82F6"/>
-  <circle cx="${14 * s}" cy="${14 * s}" r="${2.5 * s}" fill="#F8FAFC"/>`;
+  <circle cx="${17 * s}" cy="${17 * s}" r="${11.5 * s}" fill="none" stroke="#FFFFFF" stroke-width="${3.5 * s}"/>
+  <circle cx="${17 * s}" cy="${17 * s}" r="${3 * s}" fill="#669CDA"/>
+  <path transform="scale(${s})" d="M24.5 24.5C26 31 31 35 37.5 35.5C37 29 33 24.5 26.5 23.5Z" fill="#79C6A5"/>`;
+
+const wave = Array.from({ length: 12 }, (_, i) =>
+  `<path d="M0 ${470 + i * 9} C360 ${400 + i * 16}, 780 ${640 - i * 12}, 1200 ${455 + i * 11}" stroke="${i < 6 ? "#669CDA" : "#79C6A5"}" stroke-width="1.6" fill="none" opacity="${(0.3 + i * 0.055).toFixed(2)}"/>`
+).join("");
 
 const favicon = readFileSync("public/favicon.svg");
 await sharp(favicon, { density: 600 }).resize(180, 180).png().toFile("public/apple-touch-icon.png");
@@ -15,14 +18,13 @@ await sharp(favicon, { density: 600 }).resize(512, 512).png().toFile("public/log
 
 const font = "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif";
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#101C2D"/>
-  <g stroke="rgba(148,163,184,0.10)">${Array.from({ length: 47 }, (_, i) => `<path d="M${i * 26} 0V630"/>`).join("")}${Array.from({ length: 25 }, (_, i) => `<path d="M0 ${i * 26}H1200"/>`).join("")}</g>
-  <g transform="translate(80 80)">${mark(2)}</g>
-  <text x="160" y="128" font-family="${font}" font-size="44" font-weight="600" fill="#F8FAFC" letter-spacing="-1.5">quantisys</text>
-  <text x="80" y="330" font-family="${font}" font-size="72" font-weight="600" fill="#F8FAFC" letter-spacing="-2.5">Technology with purpose.</text>
-  <text x="80" y="420" font-family="${font}" font-size="72" font-weight="600" fill="#94A3B8" letter-spacing="-2.5">Innovation with impact.</text>
-  <text x="80" y="540" font-family="${font}" font-size="28" fill="#CBD5E1">Quantisys Consulting LLC · New Jersey, United States</text>
-  <rect x="80" y="470" width="80" height="4" fill="#3B82F6"/>
+  <rect width="1200" height="630" fill="#111B29"/>
+  <g transform="translate(80 70)">${mark(1.6)}</g>
+  <text x="155" y="118" font-family="${font}" font-size="46" font-weight="700" fill="#FFFFFF" letter-spacing="-2.5">quantisys</text>
+  <text x="80" y="290" font-family="${font}" font-size="82" font-weight="700" fill="#FFFFFF" letter-spacing="-4">Intelligence meets</text>
+  <text x="80" y="380" font-family="${font}" font-size="82" font-weight="700" fill="#79C6A5" letter-spacing="-4">imagination.</text>
+  ${wave}
+  <text x="80" y="590" font-family="${font}" font-size="24" fill="#BDC8D8">PixelLeaf Studios · Enterprise products · Consulting — Quantisys Consulting LLC</text>
 </svg>`;
 await sharp(Buffer.from(og)).png().toFile("public/og.png");
 console.log("Assets generated.");

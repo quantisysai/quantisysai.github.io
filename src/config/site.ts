@@ -12,34 +12,34 @@ export interface Leader {
 export const site = {
   legalName: "Quantisys Consulting LLC",
   brand: "Quantisys",
+  studioName: "PixelLeaf Studios",
+  partnerName: "DiscreteKernel Systems",
   location: "New Jersey, United States",
   region: "NJ",
   country: "US",
   url: "https://quantisysai.com",
   description:
-    "Quantisys brings together artificial intelligence, advanced analytics and software engineering to solve complex business challenges and create meaningful digital experiences.",
+    "Quantisys builds consumer apps under PixelLeaf Studios and enterprise products for financial services, and offers technology-enabled AI consulting for healthcare and finance.",
 
-  /** All route to the same verified mailbox for now. Change once aliases exist. */
   emails: {
-    general: "himavanth@quantisysai.com",
-    business: "himavanth@quantisysai.com",
-    support: "himavanth@quantisysai.com",
-    privacy: "himavanth@quantisysai.com",
+    general: "contactus@quantisysai.com",
+    business: "contactus@quantisysai.com",
+    support: "product@quantisysai.com",
+    privacy: "contactus@quantisysai.com",
   },
 
   /** Shown as "Last updated" on the Privacy Policy and Terms of Use. */
   legalEffectiveDate: "November 27, 2026",
 
   features: {
-    /** Phase 2: /products, /products/[slug], /support, product privacy pages. */
+    /** Phase 2: per-app pages from src/config/products.ts (/products/[slug], /support/[slug], /privacy/[slug]). */
     products: false,
-    /** PixelLeaf Studios page and branding — off until legal/brand status is confirmed. */
+    /** Legacy flag for the old /studio route. PixelLeaf Studios now lives at /pixelleaf. */
     studio: false,
     /** Leadership section on the About page. */
     leadership: false,
   },
 
-  /** Only rendered when features.leadership is true. */
   leadership: [] as Leader[],
 } as const;
 

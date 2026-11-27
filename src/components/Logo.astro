@@ -1,34 +1,24 @@
 ---
 /**
- * Quantisys mark: a "q" formed by an open ring and a connector line
- * ending in a node — a nod to connected data and engineering.
+ * Quantisys mark: a "q" formed by a ring (analytics, intelligence) with a
+ * blue core and a leaf for its tail (PixelLeaf Studios, products).
  */
 interface Props {
   variant?: "light" | "dark";
+  size?: "sm" | "md";
   class?: string;
-  showWordmark?: boolean;
 }
-const { variant = "dark", class: className = "", showWordmark = true } = Astro.props;
-const fg = variant === "dark" ? "text-ink" : "text-white";
+const { variant = "light", size = "md", class: className = "" } = Astro.props;
+const ring = variant === "light" ? "#FFFFFF" : "#192B3E";
+const leaf = variant === "light" ? "#79C6A5" : "#629A77";
+const px = size === "md" ? 34 : 24;
 ---
 
-<span class:list={["inline-flex items-center gap-2.5", fg, className]}>
-  <svg
-    width="28"
-    height="28"
-    viewBox="0 0 32 32"
-    fill="none"
-    aria-hidden="true"
-    class="shrink-0"
-  >
-    <circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="3" />
-    <path d="M20.5 20.5L26 26" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" />
-    <circle cx="26.5" cy="26.5" r="3" fill="#3B82F6" />
-    <circle cx="14" cy="14" r="2.5" fill="currentColor" />
+<span class:list={["inline-flex items-center gap-3", variant === "light" ? "text-white" : "text-ink", className]}>
+  <svg width={px} height={px} viewBox="0 0 40 40" fill="none" aria-hidden="true" class="shrink-0">
+    <circle cx="17" cy="17" r="11.5" stroke={ring} stroke-width="3.5"></circle>
+    <circle cx="17" cy="17" r="3" fill="#669CDA"></circle>
+    <path d="M24.5 24.5C26 31 31 35 37.5 35.5C37 29 33 24.5 26.5 23.5Z" fill={leaf}></path>
   </svg>
-  {
-    showWordmark && (
-      <span class="text-[1.3rem] font-semibold tracking-[-0.035em] leading-none">quantisys</span>
-    )
-  }
+  <span class:list={["font-bold leading-none tracking-[-0.055em]", size === "md" ? "text-[1.7rem]" : "text-lg"]}>quantisys</span>
 </span>
