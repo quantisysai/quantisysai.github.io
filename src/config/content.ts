@@ -46,28 +46,28 @@ export const enterpriseProducts = [
   {
     name: "Agentic Underwriting",
     summary:
-      "Specialist AI agents gather their own evidence on each application and return a recommendation for manual review.",
+      "Specialist AI agents gather their own evidence on each case and return a recommendation for human review.",
     points: [
-      "Built first for merchant underwriting, extensible to other review workflows",
+      "Works for credit, merchant, insurance and other review workflows",
       "Every recommendation comes with the evidence behind it",
-      "Deploys inside the institution's own environment and connects to existing underwriting tools by API",
+      "Deploys inside your own environment and connects to existing tools by API",
     ],
   },
   {
-    name: "Agentic Portfolio Risk Monitoring",
-    summary: "AI agents that continuously watch portfolios for emerging credit and fraud risk and flag accounts for review.",
+    name: "Agentic Risk Monitoring",
+    summary: "AI agents that continuously watch portfolios, accounts or members for emerging risk and flag them for review.",
     points: [
       "Continuous monitoring instead of periodic manual sweeps",
-      "Clear reasons attached to every flag",
-      "Analysts stay in control of every action",
+      "Reasons attached to every flag",
+      "People stay in control of every action",
     ],
   },
   {
     name: "Decision Engine",
-    summary: "Deploy scoring models and credit and fraud policies as auditable, production decisions.",
+    summary: "Deploy scoring models, rules and policies as auditable production decisions.",
     points: [
       "Scoring API and rules engine in one place",
-      "Champion-challenger strategies to test changes safely",
+      "Champion-challenger testing built in",
       "Less manual rules coding and fewer IT hand-offs",
     ],
   },
@@ -75,19 +75,19 @@ export const enterpriseProducts = [
 
 export const consultingServices = [
   {
-    title: "Get through AI governance",
-    text: "Prepare AI use cases and vendors for governance review: risk assessments, data-use and safety questions, documentation and approvals.",
+    title: "AI consulting",
+    text: "Strategy, use-case selection and delivery of models and agents that do real work, taken all the way through enterprise review and into production.",
   },
   {
-    title: "Deploy AI safely",
-    text: "Roll out enterprise AI assistants and agents on secure infrastructure, with the controls, monitoring and training to match.",
+    title: "Data & analytics",
+    text: "Data platforms, cloud migration, analytics and reporting quality: the foundation every AI project depends on.",
   },
   {
-    title: "Build AI that does real work",
-    text: "Predictive models, generative AI and agents that take over manual, multi-step review work, with a person approving every decision.",
+    title: "Business consulting",
+    text: "Process, operating model and technology decisions, grounded in how large organizations actually work.",
   },
   {
-    title: "Advise startups",
+    title: "Startup advisory",
     text: "Product, technology and AI strategy for founders, and apps built from first prototype to launch.",
   },
 ];

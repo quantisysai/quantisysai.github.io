@@ -1,6 +1,6 @@
 # quantisysai.com
 
-Corporate website for **Quantisys Consulting LLC**: PixelLeaf Studios (consumer apps), enterprise products (with DiscreteKernel Systems) and technology-enabled consulting. Static site built with Astro, TypeScript and Tailwind CSS, hosted free on GitHub Pages.
+Corporate website for **Quantisys Consulting LLC**: PixelLeaf Studios (consumer apps), enterprise AI products and technology-enabled consulting. Static site built with Astro, TypeScript and Tailwind CSS, hosted free on GitHub Pages.
 
 ## Run locally
 

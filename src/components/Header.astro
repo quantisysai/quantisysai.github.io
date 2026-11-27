@@ -23,7 +23,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
                 <a
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  class:list={["transition-colors hover:text-white", isActive(item.href) ? "text-white font-semibold" : "text-[#C9D4E2]"]}
+                  class:list={["transition-colors hover:text-white", isActive(item.href) ? "text-white font-semibold" : "text-[#D4D4DA]"]}
                 >
                   {item.label}
                 </a>

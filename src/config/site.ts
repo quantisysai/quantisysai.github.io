@@ -13,19 +13,18 @@ export const site = {
   legalName: "Quantisys Consulting LLC",
   brand: "Quantisys",
   studioName: "PixelLeaf Studios",
-  partnerName: "DiscreteKernel Systems",
   location: "New Jersey, United States",
   region: "NJ",
   country: "US",
   url: "https://quantisysai.com",
   description:
-    "Quantisys builds consumer apps under PixelLeaf Studios and enterprise products for financial services, and offers technology-enabled AI consulting for healthcare and finance.",
+    "Quantisys builds consumer apps under PixelLeaf Studios and enterprise AI products, and offers AI, data and business consulting.",
 
   emails: {
     general: "contactus@quantisysai.com",
     business: "contactus@quantisysai.com",
     support: "product@quantisysai.com",
-    privacy: "contactus@quantisysai.com",
+    privacy: "privacy@quantisysai.com",
   },
 
   /** Shown as "Last updated" on the Privacy Policy and Terms of Use. */

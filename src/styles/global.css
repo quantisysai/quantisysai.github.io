@@ -5,32 +5,32 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Core */
-  --color-night: #111b29;
-  --color-ink: #192b3e;
-  --color-paper: #f7f8fa;
-  --color-mist: #e9edf2;
-  --color-line: #d7dee5;
-  --color-muted: #4a5b6d;
-  --color-subtle: #5b6b7d;
-  --color-onnight: #bdc8d8;
-  --color-onnight-dim: #92b5cd;
-  --color-rule-night: #2a3a4f;
+  --color-night: #0B0B0D;
+  --color-ink: #18181B;
+  --color-paper: #FAFAFA;
+  --color-mist: #F0F0F2;
+  --color-line: #E2E2E6;
+  --color-muted: #52525B;
+  --color-subtle: #6B6B74;
+  --color-onnight: #C8C8D0;
+  --color-onnight-dim: #9EA0AA;
+  --color-rule-night: #26262B;
 
   /* Accents */
-  --color-sky: #669cda;
-  --color-mint: #79c6a5;
-  --color-link: #2f5c92;
+  --color-sky: #FF8A1F;
+  --color-mint: #C7F25C;
+  --color-link: #B24D00;
 
   /* PixelLeaf Studios (green) */
-  --color-leaf: #285b42;
-  --color-leaf-mid: #3d7a5a;
-  --color-leaf-bg: #e4efe7;
-  --color-leaf-line: #d9e7de;
+  --color-leaf: #3B5210;
+  --color-leaf-mid: #557417;
+  --color-leaf-bg: #F1F8DF;
+  --color-leaf-line: #E4EFC9;
 
   /* Consulting (blue) */
-  --color-sea: #1b3556;
-  --color-sea-mid: #3e6491;
-  --color-sea-bg: #e5edf7;
+  --color-sea: #5A2400;
+  --color-sea-mid: #B24D00;
+  --color-sea-bg: #FFF1E4;
 
   --radius-card: 6px;
 }
@@ -93,10 +93,13 @@
   }
 
   .btn-mint {
-    @apply inline-flex min-h-12 items-center gap-2 rounded-[6px] bg-mint px-[22px] text-[0.9375rem] font-semibold text-[#0e2a1e] transition-opacity hover:opacity-90;
+    @apply inline-flex min-h-12 items-center gap-2 rounded-[6px] bg-mint px-[22px] text-[0.9375rem] font-semibold text-[#1A2400] transition-opacity hover:opacity-90;
+  }
+  .btn-orange {
+    @apply inline-flex min-h-12 items-center gap-2 rounded-[6px] bg-sky px-[22px] text-[0.9375rem] font-semibold text-[#2A1200] transition-opacity hover:opacity-90;
   }
   .btn-ghost {
-    @apply inline-flex min-h-12 items-center gap-2 rounded-[6px] border border-[#3a4c63] px-[22px] text-[0.9375rem] font-medium text-white transition-colors hover:border-white/60;
+    @apply inline-flex min-h-12 items-center gap-2 rounded-[6px] border border-[#3A3A42] px-[22px] text-[0.9375rem] font-medium text-white transition-colors hover:border-white/60;
   }
   .btn-ink {
     @apply inline-flex min-h-12 items-center gap-2 rounded-[6px] bg-ink px-[22px] text-[0.9375rem] font-semibold text-white transition-opacity hover:opacity-90;
