@@ -14,6 +14,8 @@ export const site = {
   brand: "Quantisys",
   studioName: "PixelLeaf Studios",
   /** Shown on the PixelLeaf page, Support page, footer and Terms. Update if brand ownership or licensing changes. */
+  /** Partner for the enterprise products (Underwriting Dragon, risk monitoring, decision engine). */
+  partnerName: "DiscreteKernel Systems",
   studioStatement: "PixelLeaf Studios is a consumer software brand of Quantisys Consulting LLC.",
   location: "New Jersey, United States",
   region: "NJ",

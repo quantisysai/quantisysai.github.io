@@ -44,9 +44,9 @@ export const studioPrinciples = [
 
 export const enterpriseProducts = [
   {
-    name: "Agentic Underwriting",
+    name: "Underwriting Dragon",
     summary:
-      "Specialist AI agents gather their own evidence on each case and return a recommendation for human review.",
+      "Agentic underwriting: specialist AI agents gather their own evidence on each case and return a recommendation for human review.",
     points: [
       "Works for credit, merchant, insurance and other review workflows",
       "Every recommendation comes with the evidence behind it",
