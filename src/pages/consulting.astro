@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import ContactCTA from "../components/ContactCTA.astro";
-import { engagementSteps } from "../config/content";
+import { consultingServices, engagementSteps } from "../config/content";
 
 const areas = [
   {
@@ -72,7 +72,21 @@ const areas = [
     </nav>
   </PageIntro>
 
-  <div class="wrap divide-y divide-line">
+  <section class="wrap py-20">
+    <p class="eyebrow text-sea-mid">How we help</p>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        consultingServices.map((c) => (
+          <li class="rounded-[6px] bg-sea-bg p-7">
+            <p class="text-lg font-bold text-sea">{c.title}</p>
+            <p class="mt-1.5 text-[#8A3A00]">{c.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="wrap divide-y divide-line border-t border-line">
     {
       areas.map((a) => (
         <section id={a.id} class="grid scroll-mt-6 gap-10 py-16 md:grid-cols-[1fr_1.35fr] md:gap-16">

@@ -122,12 +122,12 @@ import { studioAreas, labsOfferings, consultingServices } from "../config/conten
         <a href="/consulting" class="link mt-5 inline-block">How we help →</a>
       </div>
       <div class="min-w-0 flex-[1_1_520px]">
-        <ul>
+        <ul class="grid gap-4 sm:grid-cols-2">
           {
             consultingServices.map((c) => (
-              <li class="border-b border-line py-4">
-                <p class="font-bold text-sea">{c.title}</p>
-                <p class="mt-0.5 text-[0.95rem] text-muted">{c.text}</p>
+              <li class="rounded-[6px] bg-sea-bg p-6">
+                <p class="eyebrow text-sea-mid">{c.title}</p>
+                <p class="mt-2 text-[0.95rem] text-[#8A3A00]">{c.text}</p>
               </li>
             ))
           }
