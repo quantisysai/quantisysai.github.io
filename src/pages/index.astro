@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Wave from "../components/Wave.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import { site } from "../config/site";
-import { studioAreas, enterpriseProducts, consultingServices } from "../config/content";
+import { studioAreas, labsOfferings, consultingServices } from "../config/content";
 ---
 
 <BaseLayout title="Quantisys — Intelligence meets imagination" bareTitle>
@@ -15,12 +15,12 @@ import { studioAreas, enterpriseProducts, consultingServices } from "../config/c
         Intelligence meets <span class="text-mint">imagination.</span>
       </h1>
       <p class="mt-7 max-w-[680px] text-lg leading-relaxed text-onnight md:text-[1.3rem]">
-        We build consumer apps under PixelLeaf Studios and enterprise AI products, and bring hands-on AI, data and
-        business consulting to organizations that need results.
+        We make consumer apps as PixelLeaf Studios, build bespoke software as Quantisys Labs, and help organizations
+        turn data and AI into better decisions.
       </p>
       <div class="mt-10 flex flex-wrap gap-3.5">
         <a href="/pixelleaf" class="btn-mint">Discover PixelLeaf Studios →</a>
-        <a href="/enterprise" class="btn-orange">Enterprise products</a>
+        <a href="/labs" class="btn-orange">Quantisys Labs</a>
       </div>
     </div>
     <Wave class="mt-14" />
@@ -39,22 +39,21 @@ import { studioAreas, enterpriseProducts, consultingServices } from "../config/c
         <span class="mt-6 font-semibold group-hover:underline">Discover PixelLeaf Studios →</span>
       </a>
 
-      <a href="/enterprise" class="group flex flex-col rounded-[6px] bg-ink p-8 text-white">
+      <a href="/labs" class="group flex flex-col rounded-[6px] bg-ink p-8 text-white">
         <svg viewBox="0 0 300 170" class="h-[150px] w-full" aria-hidden="true"><rect x="40" y="20" width="220" height="130" rx="8" fill="#0B0B0D" stroke="#3A3A42"></rect><rect x="56" y="36" width="60" height="44" rx="4" fill="#222228"></rect><rect x="124" y="36" width="60" height="44" rx="4" fill="#222228"></rect><rect x="192" y="36" width="52" height="44" rx="4" fill="#222228"></rect><circle cx="70" cy="52" r="5" fill="#C7F25C"></circle><circle cx="138" cy="52" r="5" fill="#C7F25C"></circle><circle cx="206" cy="52" r="5" fill="#FF8A1F"></circle><path d="M56 128 L90 110 L120 118 L156 96 L190 104 L244 88" stroke="#FF8A1F" stroke-width="2.5" fill="none"></path><path d="M56 132 H244" stroke="#3A3A42"></path></svg>
-        <p class="eyebrow mt-6 text-onnight-dim">Enterprise products</p>
-        <h2 class="heading mt-2 text-[2rem]">Agentic AI for enterprise decisions</h2>
-        <p class="mt-3 text-[1.0625rem] text-[#D4D4DA]">Agentic underwriting, risk monitoring and decisioning for regulated industries, from finance to healthcare.</p>
-        <p class="mt-2.5 text-[0.9rem] text-[#B4B4BE]">Underwriting Dragon · Risk monitoring · Decision engine</p>
-        <p class="mt-1 text-[0.9rem] text-[#B4B4BE]">In partnership with {site.partnerName}</p>
-        <span class="mt-6 font-semibold group-hover:underline">See enterprise products →</span>
+        <p class="eyebrow mt-6 text-onnight-dim">Quantisys Labs</p>
+        <h2 class="heading mt-2 text-[2rem]">Bespoke software</h2>
+        <p class="mt-3 text-[1.0625rem] text-[#D4D4DA]">Focused software built around how a business works, plus new ideas of our own.</p>
+        <p class="mt-2.5 text-[0.9rem] text-[#B4B4BE]">Decision automation · Bespoke apps &amp; automation · MVPs</p>
+        <span class="mt-6 font-semibold group-hover:underline">Explore Quantisys Labs →</span>
       </a>
 
       <a href="/consulting" class="group flex flex-col rounded-[6px] bg-sea-bg p-8 text-sea">
         <svg viewBox="0 0 300 170" class="h-[150px] w-full" aria-hidden="true"><g stroke="#FFB070" stroke-width="1.5" fill="none"><path d="M150 85L45 85M150 85L150 22M150 85L150 148M150 85L255 85M45 85L150 22L255 85L150 148Z"></path><path d="M45 85L95 40M255 85L205 130" stroke-dasharray="3 4"></path></g><g fill="#C85600"><circle cx="45" cy="85" r="9"></circle><circle cx="150" cy="22" r="9"></circle><circle cx="150" cy="148" r="9"></circle><circle cx="255" cy="85" r="9"></circle><circle cx="95" cy="40" r="5"></circle><circle cx="205" cy="130" r="5"></circle><circle cx="150" cy="85" r="30" opacity=".18"></circle><circle cx="150" cy="85" r="12"></circle></g></svg>
         <p class="eyebrow mt-6 text-sea-mid">Consulting</p>
-        <h2 class="heading mt-2 text-[2rem]">AI, data &amp; business consulting</h2>
-        <p class="mt-3 text-[1.0625rem] text-[#8A3A00]">We have taken AI through enterprise reviews and into production, and delivered real value. Now we help others do the same.</p>
-        <p class="mt-2.5 text-[0.9rem] text-[#9A4300]">AI consulting · Data &amp; analytics · Business consulting · Startups</p>
+        <h2 class="heading mt-2 text-[2rem]">Data, AI &amp; business consulting</h2>
+        <p class="mt-3 text-[1.0625rem] text-[#8A3A00]">We help organizations make better use of their data, adopt AI where it pays off, and make sound technology decisions.</p>
+        <p class="mt-2.5 text-[0.9rem] text-[#9A4300]">Data &amp; analytics · AI · Business consulting · Startups</p>
         <span class="mt-6 font-semibold group-hover:underline">Explore consulting →</span>
       </a>
     </div>
@@ -85,25 +84,24 @@ import { studioAreas, enterpriseProducts, consultingServices } from "../config/c
     </div>
   </section>
 
-  <!-- Enterprise -->
+  <!-- Quantisys Labs -->
   <section class="bg-night text-white">
     <div class="wrap flex flex-wrap gap-12 py-20 md:py-24">
       <div class="min-w-0 flex-[1_1_380px]">
-        <p class="eyebrow text-onnight-dim">Enterprise products</p>
-        <h2 class="heading mt-3 text-4xl md:text-[2.6rem]">Built for high-stakes decisions.</h2>
+        <p class="eyebrow text-onnight-dim">Quantisys Labs</p>
+        <h2 class="heading mt-3 text-4xl md:text-[2.6rem]">Bespoke software for businesses of every size.</h2>
         <p class="mt-4 text-onnight">
-          Software for regulated industries, from financial services to healthcare, where decisions must be fast,
-          explainable and continuously monitored.
+          We design and build focused software around how a business actually works, and we're constantly tinkering with
+          new ideas of our own.
         </p>
-        <p class="mt-4 text-[0.95rem] text-onnight-dim">Built and delivered in partnership with {site.partnerName}.</p>
-        <a href="/enterprise" class="mt-5 inline-block font-semibold text-mint hover:underline">Explore enterprise products →</a>
+        <a href="/labs" class="mt-5 inline-block font-semibold text-mint hover:underline">Explore Quantisys Labs →</a>
       </div>
       <ul class="flex min-w-0 flex-[1_1_480px] flex-col gap-3.5">
         {
-          enterpriseProducts.map((p) => (
+          labsOfferings.map((o) => (
             <li class="rounded-[6px] border border-[#2C2C33] p-6">
-              <p class="font-bold">{p.name}</p>
-              <p class="mt-1.5 text-[0.95rem] text-onnight">{p.summary}</p>
+              <p class="font-bold">{o.title}</p>
+              <p class="mt-1.5 text-[0.95rem] text-onnight">{o.summary}</p>
             </li>
           ))
         }
@@ -116,10 +114,10 @@ import { studioAreas, enterpriseProducts, consultingServices } from "../config/c
     <div class="flex flex-wrap gap-12">
       <div class="min-w-0 flex-[1_1_380px]">
         <p class="eyebrow text-sea-mid">Consulting</p>
-        <h2 class="heading mt-3 text-4xl md:text-[2.6rem]">From AI policy to AI in production.</h2>
+        <h2 class="heading mt-3 text-4xl md:text-[2.6rem]">From data to decisions.</h2>
         <p class="mt-4 text-muted">
-          We have led AI through multiple enterprise reviews and into production in healthcare and financial services, and
-          delivered real value. We bring that experience, and working tools, to your team.
+          We help organizations make better use of their data, adopt AI where it pays off, and make sound technology
+          decisions, with hands-on delivery, not just slides.
         </p>
         <a href="/consulting" class="link mt-5 inline-block">How we help →</a>
       </div>
@@ -134,16 +132,6 @@ import { studioAreas, enterpriseProducts, consultingServices } from "../config/c
             ))
           }
         </ul>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          <a href="/consulting#healthcare" class="rounded-[6px] bg-sea-bg p-6 hover:opacity-90">
-            <p class="eyebrow text-sea-mid">Healthcare</p>
-            <p class="mt-2 text-[0.95rem] text-[#8A3A00]">Risk stratification and readmission models, EHR data platforms, de-identification and clinical AI reviews.</p>
-          </a>
-          <a href="/consulting#financial-services" class="rounded-[6px] bg-sea-bg p-6 hover:opacity-90">
-            <p class="eyebrow text-sea-mid">Financial services</p>
-            <p class="mt-2 text-[0.95rem] text-[#8A3A00]">Underwriting and fraud analytics, model risk, decisioning and finance reporting quality.</p>
-          </a>
-        </div>
       </div>
     </div>
   </section>
@@ -158,10 +146,10 @@ import { studioAreas, enterpriseProducts, consultingServices } from "../config/c
       <div class="min-w-0 flex-[1_1_480px] text-lg text-[#3F3F47]">
         <p>
           <strong class="text-ink">{site.legalName}</strong> is a New Jersey-based technology company. We design and
-          build consumer apps under the PixelLeaf Studios name, build enterprise AI products, and offer AI, data and business
-          consulting.
+          build consumer apps under the PixelLeaf Studios name, build bespoke software as Quantisys Labs, and offer data, AI
+          and business consulting.
         </p>
-        <p class="mt-4">We also advise startups and build apps for them. Across all of it, our approach brings together analytical thinking, software engineering and human-centered design.</p>
+        <p class="mt-4">We also advise startups. Across all of it, our approach brings together analytical thinking, software engineering and human-centered design.</p>
         <a href="/about" class="link mt-5 inline-block text-base">About us →</a>
       </div>
     </div>

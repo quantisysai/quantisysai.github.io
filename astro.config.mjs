@@ -12,7 +12,8 @@ export default defineConfig({
     // Legacy URL from the first version of the site. GitHub Pages has no server-side
     // redirects, so Astro emits a page that forwards instantly and sets the canonical URL.
     "/solutions": "/consulting",
+    "/enterprise": "/labs",
   },
-  integrations: [sitemap({ filter: (page) => !page.includes("/solutions") })],
+  integrations: [sitemap({ filter: (page) => !page.includes("/solutions") && !page.includes("/enterprise") })],
   vite: { plugins: [tailwindcss()] },
 });

@@ -24,7 +24,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="80" y="290" font-family="${font}" font-size="82" font-weight="700" fill="#FFFFFF" letter-spacing="-4">Intelligence meets</text>
   <text x="80" y="380" font-family="${font}" font-size="82" font-weight="700" fill="#C7F25C" letter-spacing="-4">imagination.</text>
   ${wave}
-  <text x="80" y="590" font-family="${font}" font-size="24" fill="#C8C8D0">PixelLeaf Studios · Enterprise products · Consulting — Quantisys Consulting LLC</text>
+  <text x="80" y="590" font-family="${font}" font-size="24" fill="#C8C8D0">PixelLeaf Studios · Quantisys Labs · Consulting — Quantisys Consulting LLC</text>
 </svg>`;
 await sharp(Buffer.from(og)).png().toFile("public/og.png");
 console.log("Assets generated.");

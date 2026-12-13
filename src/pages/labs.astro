@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { site } from "../config/site";
+import { labsOfferings } from "../config/content";
+---
+
+<BaseLayout
+  title="Quantisys Labs"
+  description="Quantisys Labs designs and builds bespoke software for businesses: decision automation, custom apps and automation, and MVPs."
+>
+  <PageIntro
+    eyebrow="Quantisys Labs"
+    tone="sea"
+    title="Bespoke software for businesses of every size."
+    lead="We design and build focused software around how a business actually works, and we're constantly tinkering with new ideas of our own."
+  />
+
+  <section class="wrap py-20">
+    <ol class="divide-y divide-line">
+      {
+        labsOfferings.map((o, i) => (
+          <li class="grid gap-8 py-12 first:pt-0 md:grid-cols-[1fr_1.3fr] md:gap-16">
+            <div>
+              <span class="font-mono text-sm text-link">0{i + 1}</span>
+              <h2 class="heading mt-2 text-3xl">{o.title}</h2>
+              <p class="mt-3 text-lg text-muted">{o.summary}</p>
+            </div>
+            <ul class="space-y-3 self-center">
+              {o.points.map((pt) => (
+                <li class="flex gap-3 text-ink/85">
+                  <span class="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-mint" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="bg-mist">
+    <div class="wrap grid gap-10 py-16 md:grid-cols-2">
+      <div>
+        <h2 class="heading text-3xl">How we work</h2>
+        <p class="mt-3 text-muted">
+          Small, focused builds with a clear scope and a working result at the end. We start from the problem, ship
+          early, and improve with real use.
+        </p>
+      </div>
+      <div>
+        <h2 class="heading text-3xl">Have something in mind?</h2>
+        <p class="mt-3 text-muted">Tell us what you want to build, or the process you want to fix.</p>
+        <a href={`mailto:${site.emails.business}?subject=${encodeURIComponent("Quantisys Labs project")}`} class="btn-ink mt-5">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

@@ -2,7 +2,7 @@
 
 export const nav = [
   { href: "/pixelleaf", label: "PixelLeaf Studios" },
-  { href: "/enterprise", label: "Enterprise" },
+  { href: "/labs", label: "Quantisys Labs" },
   { href: "/consulting", label: "Consulting" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -42,60 +42,59 @@ export const studioPrinciples = [
   },
 ];
 
-export const enterpriseProducts = [
+export const labsOfferings = [
   {
-    name: "Underwriting Dragon",
-    summary:
-      "Agentic underwriting: specialist AI agents gather their own evidence on each case and return a recommendation for human review.",
+    title: "Decision automation",
+    summary: "AI agents gather the evidence and recommend; people make the call.",
     points: [
-      "Works for credit, merchant, insurance and other review workflows",
+      "Review and approval workflows that run in hours instead of days",
       "Every recommendation comes with the evidence behind it",
-      "Deploys inside your own environment and connects to existing tools by API",
+      "Built to run inside your own environment and connect to your existing tools",
     ],
   },
   {
-    name: "Agentic Risk Monitoring",
-    summary: "AI agents that continuously watch portfolios, accounts or members for emerging risk and flag them for review.",
+    title: "Bespoke apps and automation",
+    summary: "Internal tools, workflow automations and custom web or mobile apps, built around how your business works.",
     points: [
-      "Continuous monitoring instead of periodic manual sweeps",
-      "Reasons attached to every flag",
-      "People stay in control of every action",
+      "Replace spreadsheet-heavy processes with reliable, purpose-built software",
+      "Automate repetitive work across the systems you already use",
+      "Custom apps for your team or your customers",
     ],
   },
   {
-    name: "Decision Engine",
-    summary: "Deploy scoring models, rules and policies as auditable production decisions.",
+    title: "MVPs and experiments",
+    summary: "Turning new ideas into working products quickly, ours and our clients'.",
     points: [
-      "Scoring API and rules engine in one place",
-      "Champion-challenger testing built in",
-      "Less manual rules coding and fewer IT hand-offs",
+      "From first prototype to a launched product",
+      "Small, fast iterations with real users",
+      "We constantly tinker with new ideas of our own",
     ],
   },
 ];
 
 export const consultingServices = [
   {
-    title: "AI consulting",
-    text: "Strategy, use-case selection and delivery of models and agents that do real work, taken all the way through enterprise review and into production.",
+    title: "Data & analytics",
+    text: "Data platforms, analytics, reporting and data quality, so decisions rest on numbers you can trust.",
   },
   {
-    title: "Data & analytics",
-    text: "Data platforms, cloud migration, analytics and reporting quality: the foundation every AI project depends on.",
+    title: "AI consulting",
+    text: "Where AI fits, how to adopt it, and delivering it into real workflows.",
   },
   {
     title: "Business consulting",
-    text: "Process, operating model and technology decisions, grounded in how large organizations actually work.",
+    text: "Process, operating model and technology decisions that hold up in practice.",
   },
   {
     title: "Startup advisory",
-    text: "Product, technology and AI strategy for founders, and apps built from first prototype to launch.",
+    text: "Product, technology and AI strategy for founders.",
   },
 ];
 
 export const engagementSteps = [
   {
     title: "Understand the challenge",
-    text: "Start from the business problem: the decisions involved, the people who make them, the data available and the regulatory constraints.",
+    text: "Start from the business problem: the decisions involved, the people who make them, the data available and the constraints that matter.",
   },
   {
     title: "Choose the right approach",
